@@ -1,11 +1,11 @@
 import logoImg from '../../assets/logo.png'
-import logoIconImg from '../../assets/White-Background-icon.png'
+import logoDarkImg from '../../assets/logo-dark.png'
+import logoIconImg from '../../assets/icon.png'
 
 function Logo({ size = 36, variant = 'full', theme = 'default', className = '' }) {
-  // Height calculated from size prop
   const height = size
-  // The original image aspect ratio is 1024 / 177 ≈ 5.785
-  const fullWidth = Math.round(height * 5.785)
+  // Exact Option 2 aspect ratio: 757 / 159 ≈ 4.761
+  const fullWidth = Math.round(height * 4.761)
 
   if (variant === 'icon') {
     return (
@@ -31,10 +31,12 @@ function Logo({ size = 36, variant = 'full', theme = 'default', className = '' }
     )
   }
 
+  const activeLogo = theme === 'dark' ? logoDarkImg : logoImg
+
   return (
     <div className={`d-inline-flex align-items-center ${className}`} style={{ flexShrink: 0 }}>
       <img
-        src={logoImg}
+        src={activeLogo}
         alt="EduAdapt"
         style={{
           height: `${height}px`,

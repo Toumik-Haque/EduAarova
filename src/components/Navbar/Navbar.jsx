@@ -24,8 +24,8 @@ function Navbar() {
   }
 
   return (
-    <header className="sticky-top header-glass" style={{ height: '64px', zIndex: 1040 }}>
-      <div className="container-fluid h-100 d-flex align-items-center justify-content-between px-3 px-lg-4 max-w-7xl">
+    <header className="sticky-top bg-white border-bottom" style={{ height: '64px', zIndex: 1040, borderColor: '#e5e7eb' }}>
+      <div className="container h-100 d-flex align-items-center justify-content-between px-3 px-sm-4">
         {/* Brand Logo */}
         <Link to="/" onClick={closeMobile} className="d-flex align-items-center text-decoration-none py-1 flex-shrink-0">
           <Logo size={24} className="d-sm-none" />
@@ -34,6 +34,14 @@ function Navbar() {
 
         {/* Desktop Primary Navigation */}
         <nav className="d-none d-md-flex align-items-center gap-1">
+          {!isAuthenticated && location.pathname === '/' && (
+            <>
+              <a href="#environments" className="btn-ghost-action">Environments</a>
+              <a href="#adaptive" className="btn-ghost-action">Adaptive AI</a>
+              <a href="#institutes" className="btn-ghost-action">Institutes</a>
+              <a href="#faq" className="btn-ghost-action">FAQ</a>
+            </>
+          )}
           {isAuthenticated && (
             <>
               {user?.accountType === 'learner' && (
@@ -153,17 +161,32 @@ function Navbar() {
               </button>
             </div>
           ) : (
-            <div className="d-flex align-items-center gap-1 gap-sm-2">
-              <Link to="/login" className="btn-ghost-action d-none d-sm-inline-flex">
+            <div className="d-flex align-items-center gap-2">
+              <Link
+                to="/login"
+                className="d-none d-sm-inline-flex align-items-center justify-content-center text-decoration-none fw-semibold"
+                style={{
+                  height: '38px',
+                  padding: '0 1rem',
+                  fontSize: '0.88rem',
+                  color: '#0f172a',
+                  borderRadius: '8px'
+                }}
+              >
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="btn-brand-solid py-1 px-3 d-none d-sm-inline-flex"
-                style={{ fontSize: '13px', borderRadius: '10px' }}
+                className="d-none d-sm-inline-flex align-items-center justify-content-center text-decoration-none fw-semibold text-white"
+                style={{
+                  height: '38px',
+                  padding: '0 1.1rem',
+                  fontSize: '0.88rem',
+                  backgroundColor: 'var(--brand-700)',
+                  borderRadius: '8px'
+                }}
               >
-                <span>Get Started</span>
-                <i className="bi bi-arrow-right small ms-1"></i>
+                Get Started
               </Link>
             </div>
           )}
@@ -257,6 +280,23 @@ function Navbar() {
               </div>
             ) : (
               <div className="d-flex flex-column gap-2">
+                {location.pathname === '/' && (
+                  <>
+                    <a href="#environments" onClick={closeMobile} className="btn-ghost-action w-100 justify-content-start">
+                      Environments
+                    </a>
+                    <a href="#adaptive" onClick={closeMobile} className="btn-ghost-action w-100 justify-content-start">
+                      Adaptive AI
+                    </a>
+                    <a href="#institutes" onClick={closeMobile} className="btn-ghost-action w-100 justify-content-start">
+                      Institutes
+                    </a>
+                    <a href="#faq" onClick={closeMobile} className="btn-ghost-action w-100 justify-content-start">
+                      FAQ
+                    </a>
+                    <hr className="my-1 opacity-10" />
+                  </>
+                )}
                 <Link to="/login" onClick={closeMobile} className="btn btn-light border w-100 rounded-pill py-2 fw-semibold text-center">
                   Sign In
                 </Link>

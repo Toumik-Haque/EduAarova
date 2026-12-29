@@ -43,61 +43,37 @@ function Login() {
   }
 
   const inputStyle = {
-    borderRadius: '11px',
+    borderRadius: '8px',
     padding: '11px 14px 11px 42px',
-    border: '1px solid #E5E0EF',
+    border: '1px solid #E5E7EB',
     background: '#FFFFFF',
-    color: '#18181B',
+    color: '#0F172A',
     boxShadow: 'none'
   }
 
   return (
     <main
-      className="d-flex align-items-center justify-content-center py-4"
+      className="d-flex align-items-stretch"
       style={{
         minHeight: 'calc(100vh - 64px)',
-        background: 'linear-gradient(180deg, #F8FAFC 0%, #EEF2F6 100%)'
+        background: '#FFFFFF'
       }}
     >
-      <div className="container px-3 px-sm-4" style={{ maxWidth: '920px' }}>
-        <div className="row justify-content-center align-items-stretch g-0 shadow-lg rounded-4 overflow-hidden border bg-white">
+      <div className="container-fluid p-0">
+        <div className="row g-0 align-items-stretch" style={{ minHeight: 'calc(100vh - 64px)' }}>
           {/* Left Brand Panel */}
-          <div className="col-lg-5 d-none d-lg-flex">
+          <div className="col-lg-6 d-none d-lg-flex">
             <div
-              className="w-100 d-flex flex-column justify-content-between p-4 p-xl-5"
+              className="w-100 d-flex flex-column justify-content-between py-5"
               style={{
-                background:
-                  'linear-gradient(145deg, #5B21B6 0%, #7C3AED 55%, #8B5CF6 100%)',
+                paddingLeft: 'clamp(4.5rem, 9vw, 9rem)',
+                paddingRight: 'clamp(2.5rem, 4vw, 4rem)',
+                background: 'var(--brand-900, #4C1D95)',
                 color: '#FFFFFF',
                 position: 'relative',
                 overflow: 'hidden'
               }}
             >
-
-              {/* Decorative shapes */}
-              <div
-                style={{
-                  position: 'absolute',
-                  width: '230px',
-                  height: '230px',
-                  borderRadius: '50%',
-                  border: '1px solid rgba(255,255,255,0.14)',
-                  right: '-90px',
-                  top: '-70px'
-                }}
-              />
-
-              <div
-                style={{
-                  position: 'absolute',
-                  width: '160px',
-                  height: '160px',
-                  borderRadius: '50%',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  left: '-70px',
-                  bottom: '70px'
-                }}
-              />
 
               <div style={{ position: 'relative', zIndex: 1 }}>
 
@@ -254,12 +230,13 @@ function Login() {
           </div>
 
           {/* Login Panel */}
-          <div className="col-12 col-lg-7 d-flex align-items-center">
+          <div className="col-12 col-lg-6 d-flex align-items-center justify-content-center bg-white">
 
             <div
-              className="w-100 bg-white"
+              className="w-100 mx-auto"
+              style={{ maxWidth: '460px' }}
             >
-              <div className="p-4 p-lg-4 p-xl-5">
+              <div className="px-4 py-5 px-sm-5">
 
                 {/* Mobile Brand */}
                 <div className="d-lg-none mb-4 pb-2 border-bottom">

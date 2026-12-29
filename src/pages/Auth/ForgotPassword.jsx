@@ -178,24 +178,25 @@ function ForgotPassword() {
 
   return (
     <main
-      className="d-flex align-items-center justify-content-center py-4"
+      className="d-flex align-items-stretch"
       style={{
         minHeight: 'calc(100vh - 64px)',
-        background: 'linear-gradient(180deg, #F8FAFC 0%, #EEF2F6 100%)'
+        background: '#FFFFFF'
       }}
     >
-      <div className="container px-3 px-sm-4" style={{ maxWidth: '920px' }}>
+      <div className="container-fluid p-0">
 
-        <div className="row justify-content-center align-items-stretch g-0 shadow-lg rounded-4 overflow-hidden border bg-white">
+        <div className="row g-0 align-items-stretch" style={{ minHeight: 'calc(100vh - 64px)' }}>
 
           {/* Left Brand Panel */}
-          <div className="col-lg-5 d-none d-lg-flex">
+          <div className="col-lg-6 d-none d-lg-flex">
 
             <div
-              className="w-100 d-flex flex-column justify-content-between p-4 p-xl-5"
+              className="w-100 d-flex flex-column justify-content-between py-5"
               style={{
-                background:
-                  'linear-gradient(145deg, #5B21B6 0%, #7C3AED 55%, #8B5CF6 100%)',
+                paddingLeft: 'clamp(4.5rem, 9vw, 9rem)',
+                paddingRight: 'clamp(2.5rem, 4vw, 4rem)',
+                background: 'var(--brand-900, #4C1D95)',
                 color: '#FFFFFF',
                 position: 'relative',
                 overflow: 'hidden'
@@ -399,11 +400,11 @@ function ForgotPassword() {
           </div>
 
           {/* Recovery Panel */}
-          <div className="col-12 col-lg-7 d-flex align-items-center">
+          <div className="col-12 col-lg-6 d-flex align-items-center justify-content-center bg-white">
 
-            <div className="w-100 bg-white">
+            <div className="w-100 mx-auto" style={{ maxWidth: '460px' }}>
 
-              <div className="p-4 p-lg-4 p-xl-5">
+              <div className="px-4 py-5 px-sm-5">
 
                 {/* Mobile Brand */}
                 <div className="d-lg-none mb-4 pb-2 border-bottom">

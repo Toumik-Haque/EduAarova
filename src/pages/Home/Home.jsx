@@ -1,275 +1,230 @@
 import { Link } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
+import Logo from '../../components/Logo/Logo'
+import './Home.css'
 
-const workspaceRoles = [
-  {
-    role: "Students & Learners",
-    tagline: "Structured & Independent Learning",
-    description: "Manage institutional batch subjects, download verified lecture resources, turn in assignments, and track personal growth.",
-    icon: "bi-mortarboard",
-    color: "var(--brand-700)",
-    bg: "var(--brand-50)",
-    border: "var(--brand-200)",
-    features: ["Enrolled Campus Coursework", "Independent Study Roadmaps", "Interactive Peer Community", "Direct Submission Feedback"],
-    link: "/register?role=learner"
-  },
-  {
-    role: "Teachers & Faculty",
-    tagline: "Course Authoring & Assessment",
-    description: "Create and distribute curriculum to campus cohorts, review submissions, assign grades, and publish freelance masterclasses.",
-    icon: "bi-person-video3",
-    color: "#0369A1",
-    bg: "#F0F9FF",
-    border: "#BAE6FD",
-    features: ["Campus Batch Allocations", "Freelance Studio with Code Enrollment", "Grading & Written Feedback", "Faculty Broadcast Bulletins"],
-    link: "/register?role=teacher"
-  },
-  {
-    role: "Institutions & Colleges",
-    tagline: "Unified Academic Administration",
-    description: "Orchestrate cohorts, approve student enrollments, assign verified teaching faculty, and manage public organizational branding.",
-    icon: "bi-building-check",
-    color: "#065F46",
-    bg: "#ECFDF5",
-    border: "#A7F3D0",
-    features: ["Departmental Batch Architecture", "Teacher Credential Verification", "Student Admission Approvals", "Live Campus Notices"],
-    link: "/register?role=institute"
-  }
-];
+const NAV_LINKS = [
+  ['#environments', 'Environments'],
+  ['#adaptive', 'Adaptive AI'],
+  ['#institutes', 'Institutes'],
+  ['#faq', 'FAQ']
+]
 
-const pillars = [
+const ROLES = [
   {
-    title: "Dual Learning Spaces",
-    desc: "Uniquely engineered to support both accredited university coursework and self-directed freelance courses under one account.",
-    icon: "bi-layers-half"
+    key: 'learner',
+    title: 'Learner',
+    sub: 'Learn, take tests, track performance & follow personalised paths',
+    link: '/register?role=learner'
   },
   {
-    title: "Realtime Academic Feed",
-    desc: "A centralized social learning hub where students solve problem sets together and educators answer subject inquiries.",
-    icon: "bi-chat-square-quote"
+    key: 'teacher',
+    title: 'Teacher',
+    sub: 'Organise learning content, create assessments & monitor learners',
+    link: '/register?role=teacher'
   },
   {
-    title: "Granular Assignment Engine",
-    desc: "Turn in solutions via cloud links or text notes, view instant status transitions, and receive instructor feedback.",
-    icon: "bi-clipboard2-check"
-  },
-  {
-    title: "Campus Notice Bulletins",
-    desc: "Targeted announcements pinned by administrators or faculty to keep campus communities informed in real time.",
-    icon: "bi-megaphone"
+    key: 'institute',
+    title: 'Institute',
+    sub: 'Manage institute profile, teachers, learners & academic activities',
+    link: '/register?role=institute'
   }
-];
+]
+
+const ENVIRONMENTS = [
+  {
+    title: 'Individual Learning',
+    desc: 'Study independently without joining an institute. Manage your own courses, track personal progress, and learn at your own pace.'
+  },
+  {
+    title: 'Institutional Learning',
+    desc: 'Join your college or school inside EduAdapt. Teachers and institutes organise batches, materials, assessments, and monitor student progress.'
+  }
+]
+
+const ADAPTIVE_CYCLE = [
+  { step: '01', title: 'Learn a topic', desc: 'Complete a lesson or study material in your subject.' },
+  { step: '02', title: 'Take a topic-wise test', desc: 'Check understanding right after finishing the topic.' },
+  { step: '03', title: 'AI analyses performance', desc: 'Identifies strong and weak areas using your results.' },
+  { step: '04', title: 'Recommends next target', desc: 'Factors in your available study time to suggest what to study next.' },
+  { step: '05', title: 'Tracks & adapts again', desc: 'Continuously updates your learning path as you improve.' }
+]
+
+const ECOSYSTEM_ROWS = [
+  {
+    label: 'Beyond a traditional LMS',
+    desc: 'Rather than only storing notes and tests, EduAdapt connects learning activity, performance analysis, and available study time.'
+  },
+  {
+    label: 'For teachers',
+    desc: 'See how individual learners are performing across topics—not just an overall class score.'
+  },
+  {
+    label: 'For institutes',
+    desc: 'Manage departments, teachers, learners, notices, and structured academic learning from one panel.'
+  }
+]
+
+const FAQS = [
+  {
+    q: 'How is EduAdapt different from a regular LMS?',
+    a: 'A regular LMS mainly hosts courses, materials, and tests. EduAdapt is built to connect those activities with performance analysis and available study time so it can help learners decide what to learn next.'
+  },
+  {
+    q: 'Can a learner use both individual and institutional learning?',
+    a: 'Yes. Learners can study independently and also join their institute, switching between both environments from the same account.'
+  },
+  {
+    q: 'Is the AI adaptive learning engine live right now?',
+    a: 'The core individual, institutional, and assessment workflows are in place. The AI-powered adaptive cycle—combining test performance and study time to recommend next targets—is our next planned phase.'
+  },
+  {
+    q: 'Who can sign up on EduAdapt?',
+    a: 'Learners, teachers, and institutes can each create a free account tailored to their responsibilities.'
+  }
+]
 
 function Home() {
+  const { isAuthenticated, user } = useAuth()
+  const dashboardPath = user?.accountType ? `/${user.accountType}` : '/learner'
+
   return (
-    <div className="bg-white">
-      {/* Hero Section */}
-      <section className="py-5 py-lg-6 border-bottom" style={{ background: '#FAF9FD' }}>
-        <div className="container py-3 py-md-4">
-          <div className="row align-items-center g-5">
-            <div className="col-lg-7">
-              <div className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white border mb-3 small fw-semibold text-secondary">
-                <span
-                  className="rounded-circle"
-                  style={{ width: '8px', height: '8px', backgroundColor: 'var(--brand-700)' }}
-                ></span>
-                EduAdapt Enterprise Academic Platform
-              </div>
-
-              <h1
-                className="fw-extrabold text-dark tracking-tight mb-3"
-                style={{ fontSize: 'clamp(2.3rem, 4vw, 3.4rem)', lineHeight: 1.15 }}
-              >
-                The synchronized academic platform for{' '}
-                <span style={{ color: 'var(--brand-700)' }}>modern education.</span>
-              </h1>
-
-              <p className="lead text-secondary mb-4" style={{ fontSize: '1.05rem', lineHeight: 1.65 }}>
-                EduAdapt unites students, certified faculty, and educational institutions into one coherent ecosystem.
-                Deliver courses, grade homework, solve doubts collaboratively, and manage campus cohorts without fragmentation.
+    <div className="ea">
+      <main>
+        {/* Hero */}
+        <section className="ea-hero">
+          <div className="container px-3 px-sm-4 ea-hero-grid">
+            <div>
+              <h1>Every learner is different. Their learning path should be too.</h1>
+              <p>
+                EduAdapt is an adaptive education ecosystem connecting individual study,
+                institutional learning, and performance analysis—helping learners decide what
+                to learn next.
               </p>
-
-              <div className="d-flex flex-wrap gap-3">
-                <Link to="/register" className="btn-brand-solid">
-                  <span>Create Account</span>
-                  <i className="bi bi-arrow-right"></i>
+              <div className="ea-hero-cta">
+                <Link to={isAuthenticated ? dashboardPath : '/register'} className="ea-btn ea-btn-primary">
+                  {isAuthenticated ? 'Open dashboard' : 'Create free account'}
                 </Link>
-                <a href="#workspaces" className="btn-brand-outline">
-                  <span>Explore Workspaces</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Live System Demonstration Card */}
-            <div className="col-lg-5">
-              <div className="card-pro p-4 bg-white shadow-sm">
-                <div className="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
-                  <div className="d-flex align-items-center gap-2">
-                    <span
-                      className="rounded-circle d-flex align-items-center justify-content-center text-white"
-                      style={{ width: '32px', height: '32px', backgroundColor: 'var(--brand-700)' }}
-                    >
-                      <i className="bi bi-mortarboard-fill small"></i>
-                    </span>
-                    <div>
-                      <div className="fw-bold small text-dark">Active Campus Stream</div>
-                      <div className="text-muted" style={{ fontSize: '0.7rem' }}>Apex Institute of Technology</div>
-                    </div>
-                  </div>
-                  <span className="badge-meta badge-meta-emerald">System Live</span>
-                </div>
-
-                <div className="d-flex flex-column gap-3">
-                  <div className="p-3 rounded-3 bg-light border">
-                    <div className="d-flex justify-content-between small mb-1">
-                      <span className="fw-bold text-dark">Computer Science Batch 2026-A</span>
-                      <span className="text-muted">45 Students Active</span>
-                    </div>
-                    <div className="small text-secondary">
-                      Course: <strong>Algorithms & Data Structures</strong> (Dr. Alok Verma)
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-3 bg-light border">
-                    <div className="d-flex justify-content-between small mb-1">
-                      <span className="fw-bold text-dark">Recent Assignment Submission</span>
-                      <span className="badge-meta badge-meta-purple">Graded (A)</span>
-                    </div>
-                    <div className="small text-muted">
-                      Assignment #2: Dynamic Programming problem set reviewed with instructor notes.
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-3 bg-light border">
-                    <div className="d-flex justify-content-between small mb-1">
-                      <span className="fw-bold text-dark">Community Discussion</span>
-                      <span className="badge-meta badge-meta-sky">12 Replies</span>
-                    </div>
-                    <div className="small text-muted">
-                      "Implementing Dijkstra's shortest path in Python" &bull; Active in #Algorithms
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Three Workspaces Section */}
-      <section id="workspaces" className="py-5 py-md-6 bg-white border-bottom">
-        <div className="container py-3">
-          <div className="text-center mb-5" style={{ maxWidth: '860px', margin: '0 auto' }}>
-            <span className="badge-meta badge-meta-purple mb-2">Multi-Persona Ecosystem</span>
-            <h2
-              className="fw-extrabold text-dark mb-2"
-              style={{
-                fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)',
-                lineHeight: 1.22,
-                letterSpacing: '-0.025em'
-              }}
-            >
-              Dedicated workspaces tailored for each role
-            </h2>
-            <p className="text-secondary" style={{ fontSize: '0.95rem', maxWidth: '640px', margin: '0 auto' }}>
-              EduAdapt provides purpose-built tools whether you are learning, instructing, or administering.
-            </p>
-          </div>
-
-          <div className="row g-4">
-            {workspaceRoles.map((role, idx) => (
-              <div key={idx} className="col-12 col-md-4">
-                <div className="card-pro h-100 p-4 p-xl-4 d-flex flex-column justify-content-between">
-                  <div>
-                    <div
-                      className="rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
-                      style={{ width: '44px', height: '44px', backgroundColor: role.bg, color: role.color }}
-                    >
-                      <i className={`bi ${role.icon} fs-5`}></i>
-                    </div>
-                    <h5 className="fw-bold text-dark mb-1">{role.role}</h5>
-                    <div className="small fw-semibold mb-2" style={{ color: role.color }}>
-                      {role.tagline}
-                    </div>
-                    <p className="text-secondary small mb-4">{role.description}</p>
-
-                    <div className="p-3 rounded-3 bg-light mb-4">
-                      <div className="fw-bold small text-dark mb-2" style={{ fontSize: '0.78rem' }}>
-                        Key Capabilities:
-                      </div>
-                      <ul className="list-unstyled mb-0 d-flex flex-column gap-1 small text-secondary">
-                        {role.features.map((f, fi) => (
-                          <li key={fi} className="d-flex align-items-center gap-2">
-                            <i className="bi bi-check2 text-success"></i>
-                            <span>{f}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <Link to={role.link} className="btn-brand-outline w-100 small">
-                    <span>Enter {role.role.split(' ')[0]} Workspace</span>
-                    <i className="bi bi-chevron-right small"></i>
+                {!isAuthenticated && (
+                  <Link to="/login" className="ea-btn ea-btn-outline">
+                    Sign in
                   </Link>
-                </div>
+                )}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            </div>
 
-      {/* Platform Pillars */}
-      <section className="py-5 py-md-6" style={{ background: '#FAF9FD' }}>
-        <div className="container py-3">
-          <div className="text-center mb-5" style={{ maxWidth: '600px', margin: '0 auto' }}>
-            <span className="badge-meta badge-meta-purple mb-2">Platform Capabilities</span>
-            <h2 className="fw-extrabold text-dark mb-2">Engineered for academic productivity</h2>
-            <p className="text-secondary small">
-              Built on dependable workflows, secure authentication, and seamless user experiences.
-            </p>
-          </div>
-
-          <div className="row g-4">
-            {pillars.map((pil, idx) => (
-              <div key={idx} className="col-12 col-sm-6 col-lg-3">
-                <div className="card-pro h-100 p-4 bg-white">
-                  <div
-                    className="rounded-2 d-inline-flex align-items-center justify-content-center mb-3"
-                    style={{
-                      width: '40px',
-                      height: '40px',
-                      backgroundColor: 'var(--brand-50)',
-                      color: 'var(--brand-700)',
-                    }}
-                  >
-                    <i className={`bi ${pil.icon} fs-5`}></i>
+            <div className="ea-picker">
+              <div className="ea-picker-head">Choose your role</div>
+              {ROLES.map((role) => (
+                <Link key={role.key} to={role.link} className="ea-picker-item">
+                  <div>
+                    <div className="ea-picker-title">{role.title}</div>
+                    <div className="ea-picker-sub">{role.sub}</div>
                   </div>
-                  <h6 className="fw-bold text-dark mb-2">{pil.title}</h6>
-                  <p className="text-secondary small mb-0">{pil.desc}</p>
-                </div>
-              </div>
-            ))}
+                  <i className="bi bi-arrow-right text-muted"></i>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Call to Action Banner */}
-      <section className="py-5 bg-white border-top">
-        <div className="container text-center py-4">
-          <h3 className="fw-bold text-dark mb-2">Join the connected EduAdapt community</h3>
-          <p className="text-secondary small mb-4" style={{ maxWidth: '500px', margin: '0 auto' }}>
-            Experience streamlined campus management and personalized learning today.
-          </p>
-          <div className="d-flex justify-content-center gap-3">
-            <Link to="/register" className="btn-brand-solid">
-              Register Free
-            </Link>
-            <Link to="/login" className="btn-brand-outline">
-              Sign In
-            </Link>
+        {/* Two Learning Environments */}
+        <section id="environments" className="ea-section">
+          <div className="container px-3 px-sm-4">
+            <div className="ea-head">
+              <h2>Two learning environments, one account</h2>
+              <p>Switch seamlessly between self-paced study and structured institute classes.</p>
+            </div>
+            <div className="ea-grid-2">
+              {ENVIRONMENTS.map((env) => (
+                <div key={env.title} className="ea-cell">
+                  <h3>{env.title}</h3>
+                  <p>{env.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
+        </section>
+
+        {/* Adaptive Learning Cycle */}
+        <section id="adaptive" className="ea-section ea-section-tint">
+          <div className="container px-3 px-sm-4">
+            <div className="ea-head">
+              <h2>The adaptive learning cycle</h2>
+              <p>
+                Planned next phase—analysing performance, respecting available study time, and
+                guiding what to study next instead of forcing every learner down the same syllabus.
+              </p>
+            </div>
+            <ol className="ea-cycle">
+              {ADAPTIVE_CYCLE.map((item) => (
+                <li key={item.step} className="ea-cycle-step">
+                  <span className="ea-cycle-num">{item.step}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Institutes & Vision */}
+        <section id="institutes" className="ea-section">
+          <div className="container px-3 px-sm-4 ea-split">
+            <div className="ea-split-copy">
+              <h2>Built for the whole ecosystem</h2>
+              <p>
+                One platform linking learners, teachers, and institutes—eventually unifying
+                individual and institutional data into a complete picture of progress.
+              </p>
+              <Link to="/register?role=institute" className="ea-btn ea-btn-primary ea-btn-sm">
+                Register institute
+              </Link>
+            </div>
+            <div className="ea-rows">
+              {ECOSYSTEM_ROWS.map((row) => (
+                <div key={row.label} className="ea-row">
+                  <strong>{row.label}</strong>
+                  <span>{row.desc}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="ea-section ea-section-tint">
+          <div className="container px-3 px-sm-4 ea-split">
+            <div className="ea-split-copy">
+              <h2>Common questions</h2>
+              <p>About the EduAdapt vision and how it works today.</p>
+            </div>
+            <div className="ea-faq">
+              {FAQS.map((item) => (
+                <details key={item.q}>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="ea-footer">
+        <div className="container px-3 px-sm-4 ea-footer-inner">
+          <div className="d-flex align-items-center gap-3 flex-wrap">
+            <Logo size={24} />
+            <span>© {new Date().getFullYear()} EduAdapt</span>
+          </div>
+          <nav aria-label="Footer navigation">
+            {NAV_LINKS.map(([href, label]) => (
+              <a key={href} href={href}>{label}</a>
+            ))}
+            <Link to="/login">Sign in</Link>
+          </nav>
         </div>
-      </section>
+      </footer>
     </div>
   )
 }
