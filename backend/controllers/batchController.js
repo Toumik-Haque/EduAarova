@@ -410,7 +410,7 @@ const getBatchDetails = async (req, res) => {
   }
 }
 
-// Search teachers registered on EduAdapt by username or email
+// Search teachers registered on EduAarova by username or email
 const searchTeachers = async (req, res) => {
   try {
     const { q, batchId } = req.query
@@ -585,11 +585,11 @@ const inviteTeacherToBatch = async (req, res) => {
     try {
       await sendEmail({
         to: teacher.email,
-        subject: `EduAdapt Batch Invitation: ${batch.name} at ${instituteName}`,
+        subject: `EduAarova Batch Invitation: ${batch.name} at ${instituteName}`,
         htmlContent: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #E4E4E7; border-radius: 12px; background: #FFFFFF;">
             <div style="text-align: center; margin-bottom: 24px;">
-              <h2 style="color: #7C3AED; margin: 0 0 6px;">EduAdapt</h2>
+              <h2 style="color: #7C3AED; margin: 0 0 6px;">EduAarova</h2>
               <span style="font-size: 12px; color: #71717A; text-transform: uppercase; letter-spacing: 1px;">Campus Faculty Invitation</span>
             </div>
             
@@ -608,19 +608,19 @@ const inviteTeacherToBatch = async (req, res) => {
             </div>
             
             <p style="color: #71717A; font-size: 13px; line-height: 1.5;">
-              You can review and accept this invitation directly from the bell notification icon inside your EduAdapt Educator Dashboard.
+              You can review and accept this invitation directly from the bell notification icon inside your EduAarova Educator Dashboard.
             </p>
             
             <div style="text-align: center; margin: 30px 0;">
               <a href="${loginLink}" style="background: #7C3AED; color: #FFFFFF; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-weight: bold; font-size: 14px; display: inline-block;">
-                Open EduAdapt Dashboard & Accept
+                Open EduAarova Dashboard & Accept
               </a>
             </div>
             
             <hr style="border: none; border-top: 1px solid #E4E4E7; margin: 24px 0;" />
             
             <div style="font-size: 11px; color: #A1A1AA; text-align: center;">
-              This invitation was sent by ${instituteName} through the EduAdapt Learning Platform.
+              This invitation was sent by ${instituteName} through the EduAarova Learning Platform.
             </div>
           </div>
         `

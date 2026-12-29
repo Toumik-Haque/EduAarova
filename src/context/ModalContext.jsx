@@ -115,7 +115,7 @@ export function ModalProvider({ children }) {
                 </div>
                 <div>
                   <h6 className="fw-bold mb-0 text-dark">{modalState.title}</h6>
-                  <span className="text-muted small">EduAdapt System Alert</span>
+                  <span className="text-muted small">EduAarova System Alert</span>
                 </div>
               </div>
 

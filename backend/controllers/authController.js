@@ -50,15 +50,15 @@ const sendRegistrationOTP = async (req, res) => {
     try {
       await sendEmail({
         to: normalizedEmail,
-        subject: 'EduAdapt Registration OTP',
+        subject: 'EduAarova Registration OTP',
         htmlContent: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto;">
           <h2 style="color: #6D28D9;">
-            Verify your EduAdapt email
+            Verify your EduAarova email
           </h2>
 
           <p>
-            Use the following OTP to continue creating your EduAdapt account:
+            Use the following OTP to continue creating your EduAarova account:
           </p>
 
           <div style="
@@ -82,7 +82,7 @@ const sendRegistrationOTP = async (req, res) => {
           <hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;">
 
           <p style="color: #777; font-size: 13px;">
-            EduAdapt — Adaptive Education Ecosystem
+            EduAarova — Adaptive Education Ecosystem
           </p>
         </div>
       `
@@ -161,15 +161,15 @@ const sendPasswordResetOTP = async (req, res) => {
     try {
       await sendEmail({
         to: normalizedEmail,
-        subject: 'EduAdapt Password Reset OTP',
+        subject: 'EduAarova Password Reset OTP',
         htmlContent: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto;">
           <h2 style="color: #6D28D9;">
-            Reset your EduAdapt password
+            Reset your EduAarova password
           </h2>
 
           <p>
-            We received a request to reset your EduAdapt account password.
+            We received a request to reset your EduAarova account password.
           </p>
 
           <p>
@@ -197,7 +197,7 @@ const sendPasswordResetOTP = async (req, res) => {
           <hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;">
 
           <p style="color: #777; font-size: 13px;">
-            EduAdapt — Adaptive Education Ecosystem
+            EduAarova — Adaptive Education Ecosystem
           </p>
         </div>
       `
@@ -1008,7 +1008,7 @@ const getPublicUserProfile = async (req, res) => {
         .populate('batchId', 'name department academicYear')
         .lean()
     } else {
-      // Learners / Students have NO public profile on EduAdapt
+      // Learners / Students have NO public profile on EduAarova
       return res.status(404).json({
         success: false,
         message: 'Public profile not available for learner accounts'

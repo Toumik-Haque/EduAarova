@@ -38,7 +38,7 @@ const ENVIRONMENTS = [
   },
   {
     title: 'Institutional Learning',
-    desc: 'Join your college or school inside EduAdapt. Teachers and institutes organise batches, materials, assessments, and monitor student progress.'
+    desc: 'Join your college or school inside EduAarova. Teachers and institutes organise batches, materials, assessments, and monitor student progress.'
   }
 ]
 
@@ -53,7 +53,7 @@ const ADAPTIVE_CYCLE = [
 const ECOSYSTEM_ROWS = [
   {
     label: 'Beyond a traditional LMS',
-    desc: 'Rather than only storing notes and tests, EduAdapt connects learning activity, performance analysis, and available study time.'
+    desc: 'Rather than only storing notes and tests, EduAarova connects learning activity, performance analysis, and available study time.'
   },
   {
     label: 'For teachers',
@@ -67,8 +67,8 @@ const ECOSYSTEM_ROWS = [
 
 const FAQS = [
   {
-    q: 'How is EduAdapt different from a regular LMS?',
-    a: 'A regular LMS mainly hosts courses, materials, and tests. EduAdapt is built to connect those activities with performance analysis and available study time so it can help learners decide what to learn next.'
+    q: 'How is EduAarova different from a regular LMS?',
+    a: 'A regular LMS mainly hosts courses, materials, and tests. EduAarova is built to connect those activities with performance analysis and available study time so it can help learners decide what to learn next.'
   },
   {
     q: 'Can a learner use both individual and institutional learning?',
@@ -79,7 +79,7 @@ const FAQS = [
     a: 'The core individual, institutional, and assessment workflows are in place. The AI-powered adaptive cycle—combining test performance and study time to recommend next targets—is our next planned phase.'
   },
   {
-    q: 'Who can sign up on EduAdapt?',
+    q: 'Who can sign up on EduAarova?',
     a: 'Learners, teachers, and institutes can each create a free account tailored to their responsibilities.'
   }
 ]
@@ -97,7 +97,7 @@ function Home() {
             <div>
               <h1>Every learner is different. Their learning path should be too.</h1>
               <p>
-                EduAdapt is an adaptive education ecosystem connecting individual study,
+                EduAarova is an adaptive education ecosystem connecting individual study,
                 institutional learning, and performance analysis—helping learners decide what
                 to learn next.
               </p>
@@ -197,7 +197,7 @@ function Home() {
           <div className="container px-3 px-sm-4 ea-split">
             <div className="ea-split-copy">
               <h2>Common questions</h2>
-              <p>About the EduAdapt vision and how it works today.</p>
+              <p>About the EduAarova vision and how it works today.</p>
             </div>
             <div className="ea-faq">
               {FAQS.map((item) => (
@@ -215,7 +215,7 @@ function Home() {
         <div className="container px-3 px-sm-4 ea-footer-inner">
           <div className="d-flex align-items-center gap-3 flex-wrap">
             <Logo size={24} />
-            <span>© {new Date().getFullYear()} EduAdapt</span>
+            <span>© {new Date().getFullYear()} EduAarova</span>
           </div>
           <nav aria-label="Footer navigation">
             {NAV_LINKS.map(([href, label]) => (

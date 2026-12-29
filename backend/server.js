@@ -47,7 +47,7 @@ app.use('/api/notifications', notificationRoutes)
 app.get('/api/test', (req, res) => {
   res.json({
     success: true,
-    message: 'EduAdapt backend is running!'
+    message: 'EduAarova backend is running!'
   })
 })
 
@@ -55,5 +55,5 @@ app.get('/api/test', (req, res) => {
 const PORT = process.env.PORT || 5000
 
 app.listen(PORT, () => {
-  console.log(`EduAdapt backend running on http://localhost:${PORT}`)
+  console.log(`EduAarova backend running on http://localhost:${PORT}`)
 })

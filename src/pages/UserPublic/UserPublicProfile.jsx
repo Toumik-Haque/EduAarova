@@ -81,7 +81,7 @@ export default function UserPublicProfile() {
   }
 
   const isTeacher = targetUser.accountType === 'teacher'
-  const displayName = profile?.fullName || targetUser.username || 'EduAdapt Member'
+  const displayName = profile?.fullName || targetUser.username || 'EduAarova Member'
 
   return (
     <div

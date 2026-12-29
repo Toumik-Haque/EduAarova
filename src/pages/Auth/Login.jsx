@@ -101,7 +101,7 @@ function Login() {
                         color: '#FFFFFF'
                       }}
                     >
-                      EduAdapt
+                      EduAarova
                     </div>
 
                     <div
@@ -254,7 +254,7 @@ function Login() {
                     </div>
                     <div>
                       <div className="fw-bold" style={{ color: '#18181B', fontSize: '1rem', letterSpacing: '-0.3px' }}>
-                        EduAdapt
+                        EduAarova
                       </div>
                       <div style={{ color: '#7C3AED', fontSize: '0.66rem', letterSpacing: '0.7px', fontWeight: 600 }}>
                         ADAPTIVE EDUCATION
@@ -288,7 +288,7 @@ function Login() {
                       letterSpacing: '-0.7px'
                     }}
                   >
-                    Login to EduAdapt
+                    Login to EduAarova
                   </h2>
 
                   <p

@@ -257,7 +257,7 @@ function ForgotPassword() {
                         color: '#FFFFFF'
                       }}
                     >
-                      EduAdapt
+                      EduAarova
                     </div>
 
                     <div
@@ -314,7 +314,7 @@ function ForgotPassword() {
                   >
                     Verify your registered email with an
                     OTP and securely create a new password
-                    for your EduAdapt account.
+                    for your EduAarova account.
                   </p>
 
                 </div>
@@ -422,7 +422,7 @@ function ForgotPassword() {
                     </div>
                     <div>
                       <div className="fw-bold" style={{ color: '#18181B', fontSize: '1rem', letterSpacing: '-0.3px' }}>
-                        EduAdapt
+                        EduAarova
                       </div>
                       <div style={{ color: '#7C3AED', fontSize: '0.66rem', letterSpacing: '0.7px', fontWeight: 600 }}>
                         ADAPTIVE EDUCATION

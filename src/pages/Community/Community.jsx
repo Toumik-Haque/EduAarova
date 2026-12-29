@@ -182,7 +182,7 @@ function Community() {
               </span>
               <span className="text-muted small">• Ask, Share & Collaborate</span>
             </div>
-            <h2 className="fw-extrabold text-dark tracking-tight mb-1">EduAdapt Community</h2>
+            <h2 className="fw-extrabold text-dark tracking-tight mb-1">EduAarova Community</h2>
             <p className="text-secondary small mb-0">
               Connect with fellow learners, faculty, and industry tutors across batches and individual disciplines.
             </p>

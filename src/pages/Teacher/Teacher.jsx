@@ -135,7 +135,7 @@ function Teacher() {
             }}
           >
             Choose a teaching space and continue your
-            journey with EduAdapt.
+            journey with EduAarova.
           </p>
 
         </div>

@@ -157,7 +157,7 @@ function DashboardLayout({ children }) {
             <Link
               to="/"
               className="text-decoration-none d-flex align-items-center justify-content-center"
-              title="EduAdapt Home"
+              title="EduAarova Home"
             >
               {collapsed ? (
                 <Logo size={32} variant="icon" />

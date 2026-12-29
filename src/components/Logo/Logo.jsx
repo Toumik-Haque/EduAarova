@@ -4,8 +4,8 @@ import logoIconImg from '../../assets/icon.png'
 
 function Logo({ size = 36, variant = 'full', theme = 'default', className = '' }) {
   const height = size
-  // Exact Option 2 aspect ratio: 757 / 159 ≈ 4.761
-  const fullWidth = Math.round(height * 4.761)
+  // Exact EduAarova aspect ratio: 807 / 160 ≈ 5.044
+  const fullWidth = Math.round(height * 5.044)
 
   if (variant === 'icon') {
     return (
@@ -19,7 +19,7 @@ function Logo({ size = 36, variant = 'full', theme = 'default', className = '' }
       >
         <img
           src={logoIconImg}
-          alt="EduAdapt Icon"
+          alt="EduAarova Icon"
           style={{
             height: `${height}px`,
             width: `${height}px`,
@@ -37,7 +37,7 @@ function Logo({ size = 36, variant = 'full', theme = 'default', className = '' }
     <div className={`d-inline-flex align-items-center ${className}`} style={{ flexShrink: 0 }}>
       <img
         src={activeLogo}
-        alt="EduAdapt"
+        alt="EduAarova"
         style={{
           height: `${height}px`,
           width: 'auto',

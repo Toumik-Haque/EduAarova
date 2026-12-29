@@ -1113,7 +1113,7 @@ function InstituteProfileEdit() {
               <p className="edu-edit-description">
                 Manage the information learners and teachers
                 see when they discover your institution on
-                EduAdapt.
+                EduAarova.
               </p>
 
             </div>
@@ -1381,7 +1381,7 @@ function InstituteProfileEdit() {
                   </h2>
 
                   <p className="edu-form-section-description">
-                    Introduce your institution to the EduAdapt
+                    Introduce your institution to the EduAarova
                     community.
                   </p>
                 </div>
@@ -1429,7 +1429,7 @@ function InstituteProfileEdit() {
                     />
                   </div>
                   <small className="text-secondary mt-1 d-block" style={{ fontSize: '11px' }}>
-                    Your unique handle across the EduAdapt ecosystem.
+                    Your unique handle across the EduAarova ecosystem.
                   </small>
 
                 </div>
@@ -1706,7 +1706,7 @@ function InstituteProfileEdit() {
 
                   <p className="edu-form-section-description">
                     Connect your institution's social presence
-                    with EduAdapt.
+                    with EduAarova.
                   </p>
                 </div>
 
@@ -1872,7 +1872,7 @@ function InstituteProfileEdit() {
                 type="button"
                 onClick={async () => {
                   const confirmed = await showConfirm(
-                    'Are you sure you want to permanently delete your EduAdapt institute account? This will erase your institute profile and associated data. This action cannot be reversed.',
+                    'Are you sure you want to permanently delete your EduAarova institute account? This will erase your institute profile and associated data. This action cannot be reversed.',
                     'Delete Institute Account',
                     'danger',
                     'Yes, Delete Account',

@@ -157,7 +157,7 @@ function Profile() {
 
   const handleDeleteAccount = async () => {
     const confirmed = await showConfirm(
-      'Are you sure you want to permanently delete your EduAdapt account? All your data, enrollments, and profiles will be irreversibly erased. This cannot be undone.',
+      'Are you sure you want to permanently delete your EduAarova account? All your data, enrollments, and profiles will be irreversibly erased. This cannot be undone.',
       'Delete Account',
       'danger',
       'Yes, Delete My Account',
@@ -388,7 +388,7 @@ function Profile() {
                 </div>
 
                 <small className="text-secondary mt-1 d-block" style={{ fontSize: '12px' }}>
-                  Unique handle across the EduAdapt ecosystem.
+                  Unique handle across the EduAarova ecosystem.
                 </small>
 
               </div>
@@ -524,7 +524,7 @@ function Profile() {
                     Danger Zone
                   </h6>
                   <p className="mb-0 text-secondary" style={{ fontSize: '0.875rem' }}>
-                    Permanently delete your EduAdapt account (@{user?.username || 'user'}), your profile, and all associated personal data.
+                    Permanently delete your EduAarova account (@{user?.username || 'user'}), your profile, and all associated personal data.
                   </p>
                 </div>
                 <button

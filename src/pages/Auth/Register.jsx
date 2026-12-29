@@ -301,7 +301,7 @@ function Register() {
                     letterSpacing: '-0.8px'
                   }}
                 >
-                  Create your EduAdapt account
+                  Create your EduAarova account
                 </h1>
 
                 <p
@@ -313,7 +313,7 @@ function Register() {
                     lineHeight: '1.7'
                   }}
                 >
-                  Choose how you want to use EduAdapt.
+                  Choose how you want to use EduAarova.
                   Your account experience will adapt to your role.
                 </p>
 
@@ -1175,7 +1175,7 @@ function Register() {
               fontSize: '11px'
             }}
           >
-            By creating an account, you can access EduAdapt's
+            By creating an account, you can access EduAarova's
             adaptive learning ecosystem.
           </span>
         </div>
